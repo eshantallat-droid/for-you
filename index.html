@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fbcbc9; /* Light Pink Background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .gif-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f44336; /* Red */
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <img id="statusGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWdtcmRjd2Z4eG90b3R0ZXB0ZzVwYW90eXNndXN6YWh0ZXNtcms3bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+        </div>
+        <h2 id="question">Do you love me? 🥰</h2>
+        <p id="subText">it's is all yours.</p>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="selectYes()">Yes</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+        const subText = document.getElementById('subText');
+        const statusGif = document.getElementById('statusGif');
+
+        let clickCount = 0;
+
+        // Jab "No" button par mouse aaye ya mobile par touch ho, toh wo bhag jaye
+        function moveNoButton() {
+            clickCount++;
+
+            // Pehli baar No kehne par text aur GIF change hogi (Jese video mein tha)
+            if (clickCount === 1) {
+                question.innerText = "Please think again! 🥺";
+                subText.innerText = "ek jbdi na madi kro..";
+                statusGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHg3M2R6YWZidG94ZzZ0Z3NidW5mYnVwN3h5bnd6ZndidXN0N3o3MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/33OrjzUFwSmSk/giphy.gif";
+            } else if (clickCount === 2) {
+                question.innerText = "Ek aur baar Soch lo! 😏";
+                subText.innerText = "Kyu zid kr rahi ho Maan jao...";
+                statusGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNndwNmx0ZzVwN3h5bnd6ZndidXN0N3o3MmZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbhswvNa0/giphy.gif";
+            } else if (clickCount >= 3) {
+                question.innerText = "beautiful pls Man jao na! Kitna code likh waogi 😭";
+                subText.innerText = "bohot gft baat h yr :(";
+                statusGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW9wNmx0ZzVwN3h5bnd6ZndidXN0N3o3MmZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/13CoXDiaCcC9G/giphy.gif";
+            }
+
+            // Button ko random jagah move karne ki logic
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Saffety margins taake button container se bahar na nikal jaye
+            const maxX = containerRect.width - btnRect.width - 20;
+            const maxY = containerRect.height - btnRect.height - 60;
+
+            // Random positions (Y-axis thoda upar/neeche button group ke aas paas hi rakha hai)
+            const randomX = Math.floor(Math.random() * maxX) - (containerRect.width / 2 - btnRect.width);
+            const randomY = Math.floor(Math.random() * maxY) - 50;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Jab "Yes" button click ho
+        function selectYes() {
+            question.innerText = "I knew it! You Love me a lot 😘";
+            subText.innerText = "❤️ ❤️ ❤️";
+            statusGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW9wNmx0ZzVwN3h5bnd6ZndidXN0N3o3MmZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiBtOh/giphy.gif";
+            
+            // "No" button ko chupa do
+            noBtn.style.display = 'none';
+            yesBtn.style.position = 'static';
+        }
+    </script>
+</body>
+</html>
